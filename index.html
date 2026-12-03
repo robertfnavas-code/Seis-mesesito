@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices 6 Meses, Mi Amor ❤️</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Editorial Romántico) & Plus Jakarta Sans (Limpia y Moderna) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Configuración de Tailwind y Paleta de Colores -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0a080b',
+                        velvet: '#150f14',
+                        blush: '#f4a7bb',
+                        roseSoft: '#fce7ed',
+                        roseGlow: '#ff7597',
+                        pearl: '#fff8fa',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y animaciones personalizadas */
+        body {
+            background-color: #0a080b;
+            color: #fff8fa;
+            overflow-x: hidden;
+        }
+
+        /* Efecto de movimiento lento tipo video cinematográfico (Ken Burns) para la foto de fondo */
+        @keyframes slowPanZoom {
+            0% {
+                transform: scale(1.0) translate(0%, 0%);
+            }
+            50% {
+                transform: scale(1.09) translate(-1.5%, -1%);
+            }
+            100% {
+                transform: scale(1.0) translate(0%, 0%);
+            }
+        }
+
+        .animate-ken-burns {
+            animation: slowPanZoom 26s ease-in-out infinite;
+        }
+
+        /* Animación elegante de revelación de texto con desenfoque */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(24px);
+            filter: blur(6px);
+            transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        /* Latido suave para el corazón */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        .animate-heartbeat {
+            animation: softPulse 2.4s ease-in-out infinite;
+        }
+
+        /* Barras del ecualizador de música */
+        @keyframes eqBar {
+            0%, 100% { height: 4px; }
+            50% { height: 15px; }
+        }
+        .eq-bar-1 { animation: eqBar 0.9s ease-in-out infinite; }
+        .eq-bar-2 { animation: eqBar 0.6s ease-in-out infinite 0.2s; }
+        .eq-bar-3 { animation: eqBar 1.1s ease-in-out infinite 0.4s; }
+        .paused .eq-bar-1, .paused .eq-bar-2, .paused .eq-bar-3 {
+            animation-play-state: paused;
+            height: 4px;
+        }
+
+        /* Glassmorphism premium oscuro con destello rosado */
+        .glass-card {
+            background: linear-gradient(155deg, rgba(21, 15, 20, 0.78) 0%, rgba(10, 8, 11, 0.90) 100%);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(244, 167, 187, 0.24);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85), 0 0 45px rgba(255, 117, 151, 0.12);
+        }
+
+        /* Barra de desplazamiento minimalista */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a080b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(244, 167, 187, 0.3);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush/30 selection:text-pearl">
+
+    <!-- =====================================================================
+         PANTALLA DE BIENVENIDA SUAVE (AL TOCAR INICIA LA MÚSICA Y LA EXPERIENCIA)
+         ===================================================================== -->
+    <div id="welcome-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center bg-obsidian transition-all duration-1000">
+        <!-- Resplandor rosado ambiental -->
+        <div class="absolute w-72 h-72 rounded-full bg-roseGlow/15 blur-3xl pointer-events-none"></div>
+        
+        <div class="relative z-10 max-w-md mx-auto flex flex-col items-center">
+            <span class="text-roseGlow text-2xl mb-4 animate-heartbeat">♥</span>
+            <p class="text-[11px] uppercase tracking-[0.32em] text-blush/90 mb-2">6 Meses Juntos</p>
+            <h2 class="font-serif italic text-4xl sm:text-5xl text-pearl font-semibold mb-4">
+                Para ti, mi amor
+            </h2>
+            <p class="text-xs sm:text-sm text-pearl/65 font-light mb-8 leading-relaxed max-w-xs">
+                Espero que te guste, lo hice pensando en ti amor:3.
+            </p>
+            
+            <button 
+                onclick="enterExperience()" 
+                class="group relative inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-roseGlow via-blush to-roseSoft text-obsidian font-semibold text-xs uppercase tracking-[0.18em] shadow-[0_0_30px_rgba(255,117,151,0.45)] hover:shadow-[0_0_45px_rgba(255,117,151,0.75)] transition-all duration-500 active:scale-95"
+            >
+                <span>Abrir mi carta</span>
+                <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         FONDO AMBIENTAL DINÁMICO (FOTO + EFECTO VIDEO + PARTÍCULAS SUAVES)
+         ===================================================================== -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <!-- Imagen de fondo con movimiento suave tipo video (integrada directamente) -->
+        <img 
+            id="bg-photo" 
+            src="1000596712_2.jpg" 
+            alt="Nuestro fondo romántico" 
+            class="w-full h-full object-cover object-center opacity-45 animate-ken-burns transition-opacity duration-1000"
+            onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback=true;this.src='1000596712.jpg';}else{this.src='https://placehold.co/1200x1600/150f14/f4a7bb?text=6+Mesesitos';}"
+        />
+        
+        <!-- Capas de degradado negro terciopelo y rosado suave para contraste y atmósfera -->
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/50 to-obsidian/95"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,117,151,0.16)_0%,rgba(10,8,11,0.90)_100%)]"></div>
+        
+        <!-- Lienzo de partículas brillantes / corazones flotantes -->
+        <canvas id="ambient-canvas" class="absolute inset-0 w-full h-full"></canvas>
+    </div>
+
+    <!-- =====================================================================
+         ENCABEZADO MINIMALISTA (SOLO ETIQUETA ROMÁNTICA)
+         ===================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-5 py-4 sm:px-8 sm:py-6 flex items-center justify-center pointer-events-none">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-obsidian/55 backdrop-blur-md border border-blush/20 text-[11px] tracking-[0.22em] uppercase text-roseSoft/90 shadow-lg">
+            <span class="w-1.5 h-1.5 rounded-full bg-roseGlow animate-ping"></span>
+            <span>6 Meses • @tilina_insana_14</span>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         CONTENIDO PRINCIPAL
+         ===================================================================== -->
+    <main class="relative z-10 min-h-screen flex flex-col items-center justify-start px-4 pt-24 pb-32 sm:px-6">
+        
+        <!-- SECCIÓN HERO: FRASE ROMÁNTICA CENTRAL Y MARCO DE FOTO -->
+        <section class="w-full max-w-2xl mx-auto text-center flex flex-col items-center justify-center min-h-[78vh] mb-10">
+            
+            <!-- Marco Fotográfico Circular / Retrato Elegante (Interactivo al tocar) -->
+            <div onclick="triggerHeartBurst(event)" class="reveal-text mb-8 relative group cursor-pointer" title="Toca nuestra foto ♥">
+                <div class="absolute -inset-2.5 rounded-full bg-gradient-to-tr from-roseGlow/75 via-roseSoft/35 to-blush/75 blur-lg opacity-80 group-hover:opacity-100 transition duration-700"></div>
+                <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full p-1.5 bg-gradient-to-b from-blush/85 to-obsidian border border-roseSoft/35 shadow-2xl overflow-hidden">
+                    <img 
+                        id="portrait-photo"
+                        src="1000596712_2.jpg" 
+                        alt="Nosotros" 
+                        class="w-full h-full object-cover object-center rounded-full transition-transform duration-700 group-hover:scale-105"
+                        onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback=true;this.src='1000596712.jpg';}else{this.src='https://placehold.co/600x600/150f14/f4a7bb?text=Tú+%26+Yo';}"
+                    />
+                </div>
+                <!-- Pequeño emblema flotante -->
+                <div class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-4 py-0.5 rounded-full bg-obsidian/95 border border-blush/45 text-[10px] font-medium tracking-[0.2em] text-blush shadow-md whitespace-nowrap">
+                    180 DÍAS JUNTOS
+                </div>
+            </div>
+
+            <!-- Subtítulo delicado -->
+            <p class="reveal-text text-xs sm:text-sm uppercase tracking-[0.28em] text-blush/95 font-medium mb-3" style="transition-delay: 150ms;">
+                Nuestro Primer Medio Año
+            </p>
+
+            <!-- Frase Romántica Principal en el Centro -->
+            <h1 class="reveal-text font-serif italic text-4xl sm:text-6xl md:text-7xl font-semibold text-pearl leading-tight tracking-tight drop-shadow-[0_4px_28px_rgba(255,117,151,0.35)] mb-5" style="transition-delay: 300ms;">
+                “Seis meses contigo... los mejores seis meses de mi vidota.”
+            </h1>
+
+            <!-- Separador ornamental -->
+            <div class="reveal-text flex items-center justify-center gap-3 my-4" style="transition-delay: 450ms;">
+                <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-blush/60"></span>
+                <span class="text-roseGlow text-sm animate-heartbeat">♥</span>
+                <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-blush/60"></span>
+            </div>
+
+            <!-- Invitación suave a leer la carta -->
+            <a href="#carta" class="reveal-text mt-4 inline-flex flex-col items-center gap-2 text-xs text-roseSoft/80 hover:text-pearl transition-colors group" style="transition-delay: 600ms;">
+                <span class="tracking-widest uppercase text-[11px]">Leer mi carta para ti</span>
+                <span class="w-8 h-8 rounded-full border border-blush/35 flex items-center justify-center group-hover:border-roseGlow group-hover:translate-y-1 transition-all">
+                    <svg class="w-3.5 h-3.5 text-blush" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </span>
+            </a>
+        </section>
+
+        <!-- SECCIÓN CARTA DE ANIVERSARIO (TEXTO ÍNTEGRO CON APARICIÓN ELEGANTE) -->
+        <section id="carta" class="w-full max-w-xl mx-auto">
+            <article class="glass-card rounded-3xl p-7 sm:p-11 md:p-12 relative overflow-hidden">
+                <!-- Destellos sutiles en las esquinas -->
+                <div class="absolute -top-24 -right-24 w-48 h-48 bg-roseGlow/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-blush/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Encabezado de la carta -->
+                <div class="reveal-text flex items-center justify-between border-b border-blush/15 pb-5 mb-7">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-blush block mb-1">Para la mejor novia del mundo</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-pearl">Felices 6 Meses, Mi Amor</h2>
+                    </div>
+                    <div class="w-10 h-10 rounded-2xl bg-blush/10 border border-blush/25 flex items-center justify-center text-roseGlow text-lg">
+                        ♥
+                    </div>
+                </div>
+
+                <!-- Párrafos de la carta (Exactos según tu mensaje, con aparición progresiva) -->
+                <div class="space-y-6 text-[15.5px] sm:text-[17px] leading-[1.85] text-pearl/90 font-light">
+                    
+                    <p class="reveal-text">
+                        Seis meses. Medio año ya. La verdad no sé cómo pasó tan rápido el tiempo. Contigo todo pasa súper rapido y disfruto cada segundo que pasamos juntos (kike todo el día en la calle pasando trabajo). No importa lo que sea que estemos haciendo, solo con estar contigo me basta para ser feliz:).
+                    </p>
+
+                    <p class="reveal-text">
+                        Gracias por aguantarme cuando me pongo ladilloso, y cuando necesito cualquier favor estupido o lo que sea que te pida, siempre estás ahí para mí, amo que seas tan linda conmigo, a veces me caes a coñaso, pero no dejas de ser la mejor novia del mundo.
+                    </p>
+
+                    <p class="reveal-text">
+                        Hemos pasado de toda vaina en estos seis meses, hasta casi traemos a Yasuri Yamileth Yuribileisi Yasmina a la vida KAJAJAJ, pero igual no cambiaría nada de nada, estamos perfectos siendo nosotros, y lo que sea que vayamos a cambiar debe ser para bien.
+                    </p>
+
+                    <p class="reveal-text">
+                        Lo mejor de estos seis meses no es solo lo que ya vivimos, sino todo lo que todavía nos falta por inventar. Prometo seguir haciéndote reír, seguir fastidiandote para que estudies, seguir estando para ti y seguir eligiendo tu compañía una y otra vez. Feliz sexto mes, mi amor, eres la mejor novia que puede existir, te amo mi tilina_insana_14 eres lo mejor, te quiero a ti un millón y un veces. Te amo&lt;3.
+                    </p>
+
+                </div>
+
+                <!-- Firma final elegante -->
+                <div class="reveal-text mt-9 pt-6 border-t border-blush/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-center sm:text-left">
+                        <p class="font-serif italic text-xl text-roseSoft">Por muchos meses más juntos...</p>
+                        <p class="text-xs text-pearl/50 mt-0.5">Siempre tuyo ♥</p>
+                    </div>
+                    <button 
+                        onclick="triggerHeartBurst(event)" 
+                        class="px-5 py-2.5 rounded-full bg-gradient-to-r from-roseGlow via-blush to-roseSoft text-obsidian font-semibold text-xs tracking-wide shadow-[0_0_22px_rgba(255,117,151,0.45)] hover:shadow-[0_0_32px_rgba(255,117,151,0.7)] transition-all active:scale-95 flex items-center gap-2"
+                    >
+                        <span>Te amo &lt;3</span>
+                        <span>♥</span>
+                    </button>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         ÚNICO CONTROL DISCRETO: REPRODUCTOR DE MÚSICA ROMÁNTICA FLOTANTE
+         ===================================================================== -->
+    <div class="fixed bottom-5 right-5 z-40">
+        <button 
+            id="music-toggle-btn" 
+            onclick="toggleRomanticMusic()" 
+            class="paused group flex items-center gap-3 px-4 py-2.5 rounded-full bg-obsidian/80 hover:bg-velvet backdrop-blur-xl border border-blush/30 shadow-[0_10px_30px_rgba(0,0,0,0.85)] transition-all duration-300 active:scale-95"
+            aria-label="Activar o pausar música romántica"
+        >
+            <!-- Icono Play / Pause -->
+            <div class="w-7 h-7 rounded-full bg-blush/20 group-hover:bg-blush/30 flex items-center justify-center text-blush transition-colors">
+                <svg id="icon-play" class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                <svg id="icon-pause" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                </svg>
+            </div>
+
+            <!-- Texto y Ecualizador -->
+            <div class="text-left pr-1">
+                <div class="flex items-center gap-2">
+                    <span id="music-status-text" class="text-[11px] font-medium text-pearl">Melodía</span>
+                    <div class="flex items-end gap-0.5 h-3.5">
+                        <span class="w-0.5 bg-blush rounded-full eq-bar-1"></span>
+                        <span class="w-0.5 bg-blush rounded-full eq-bar-2"></span>
+                        <span class="w-0.5 bg-blush rounded-full eq-bar-3"></span>
+                    </div>
+                </div>
+                <span id="music-subtext" class="block text-[9.5px] text-roseSoft/60">Toca para activar</span>
+            </div>
+        </button>
+    </div>
+
+    <!-- Notificación romántica flotante -->
+    <div id="toast-notification" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-[-10px]">
+        <div class="px-4 py-2 rounded-full bg-velvet/95 border border-blush/40 text-xs text-roseSoft shadow-xl backdrop-blur-md whitespace-nowrap">
+            <span id="toast-message">Te amo ♥</span>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LÓGICA INTERACTIVA: BIENVENIDA, PARTÍCULAS, DESTELLOS Y MÚSICA
+         ===================================================================== -->
+    <script>
+        // 1. ENTRADA A LA EXPERIENCIA DESDE LA PANTALLA DE BIENVENIDA
+        function enterExperience() {
+            const overlay = document.getElementById('welcome-overlay');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 1000);
+
+            // Inicia automáticamente la música romántica al abrir la carta
+            if (!isPlayingMusic) {
+                toggleRomanticMusic();
+            }
+
+            // Lanza una lluvia sutil de corazones de bienvenida
+            setTimeout(() => {
+                triggerHeartBurst();
+            }, 400);
+        }
+
+        // 2. NOTIFICACIÓN ROMÁNTICA SUAVE
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-[-10px]');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-[-10px]');
+            }, 2800);
+        }
+
+        // 3. ANIMACIÓN DE REVELACIÓN ELEGANTE AL HACER SCROLL
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealElements = document.querySelectorAll('.reveal-text');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -25px 0px'
+            });
+
+            revealElements.forEach(el => observer.observe(el));
+        });
+
+        // 4. LIENZO AMBIENTAL (EFECTO VIDEO VIVO CON DESTELLOS ROSADOS Y CORAZONES)
+        const canvas = document.getElementById('ambient-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let burstHearts = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class AmbientParticle {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : canvas.height + 20;
+                this.size = Math.random() * 3 + 0.8;
+                this.speedY = -(Math.random() * 0.42 + 0.14);
+                this.speedX = (Math.random() - 0.5) * 0.28;
+                this.opacity = Math.random() * 0.55 + 0.15;
+                this.isPink = Math.random() > 0.35;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.y * 0.012) * 0.18;
+                if (this.y < -20) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.isPink 
+                    ? `rgba(255, 117, 151, ${this.opacity})` 
+                    : `rgba(255, 248, 250, ${this.opacity * 0.85})`;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = 'rgba(244, 167, 187, 0.65)';
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 60; i++) {
+            particles.push(new AmbientParticle());
+        }
+
+        // Lluvia de corazones y destellos al tocar la foto o la pantalla
+        function spawnHeartsAt(originX, originY, count = 12) {
+            for (let i = 0; i < count; i++) {
+                burstHearts.push({
+                    x: originX + (Math.random() - 0.5) * 70,
+                    y: originY + (Math.random() - 0.5) * 35,
+                    vx: (Math.random() - 0.5) * 4.2,
+                    vy: -(Math.random() * 3.5 + 1.5),
+                    size: Math.random() * 13 + 10,
+                    alpha: 1
+                });
+            }
+        }
+
+        function triggerHeartBurst(e) {
+            const originX = (e && e.clientX) ? e.clientX : canvas.width / 2;
+            const originY = (e && e.clientY) ? e.clientY : canvas.height * 0.55;
+            spawnHeartsAt(originX, originY, 20);
+            showToast('¡Te amo un millón y un veces, mi tilina_insana_14! ♥');
+        }
+
+        // Detalle sutil al tocar cualquier parte libre de la pantalla
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button') || e.target.closest('a')) return;
+            spawnHeartsAt(e.clientX, e.clientY, 7);
+        });
+
+        function animateAmbient() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            for (let i = burstHearts.length - 1; i >= 0; i--) {
+                const h = burstHearts[i];
+                h.x += h.vx;
+                h.y += h.vy;
+                h.alpha -= 0.013;
+                if (h.alpha <= 0) {
+                    burstHearts.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = h.alpha;
+                ctx.font = `${h.size}px serif`;
+                ctx.fillStyle = '#ff7597';
+                ctx.fillText('♥', h.x, h.y);
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animateAmbient);
+        }
+        animateAmbient();
+
+        // 5. SINTETIZADOR DE MÚSICA ROMÁNTICA (PIANO / CUERDAS SUAVES CON WEB AUDIO API)
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let musicInterval = null;
+        let noteStep = 0;
+
+        // Progresión armónica cálida (Fmaj7 -> Cmaj7 -> Dm7 -> Bbmaj7)
+        const romanticChords = [
+            [174.61, 220.00, 261.63, 329.63], // Fmaj7
+            [130.81, 196.00, 246.94, 329.63], // Cmaj7
+            [146.83, 220.00, 261.63, 349.23], // Dm7
+            [116.54, 174.61, 220.00, 293.66]  // Bbmaj7
+        ];
+
+        function playGentleNote(freq) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            
+            // Oscilador principal (piano cálido)
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.055, now + 0.18);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.0);
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start(now);
+            osc.stop(now + 3.1);
+
+            // Armónico suave de cuerdas en octava superior
+            const padOsc = audioCtx.createOscillator();
+            const padGain = audioCtx.createGain();
+            padOsc.type = 'triangle';
+            padOsc.frequency.setValueAtTime(freq * 2, now);
+            
+            padGain.gain.setValueAtTime(0.0001, now);
+            padGain.gain.exponentialRampToValueAtTime(0.012, now + 0.4);
+            padGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+            
+            padOsc.connect(padGain);
+            padGain.connect(audioCtx.destination);
+            
+            padOsc.start(now);
+            padOsc.stop(now + 3.3);
+        }
+
+        function toggleRomanticMusic() {
+            const btn = document.getElementById('music-toggle-btn');
+            const iconPlay = document.getElementById('icon-play');
+            const iconPause = document.getElementById('icon-pause');
+            const statusText = document.getElementById('music-status-text');
+            const subText = document.getElementById('music-subtext');
+
+            if (!isPlayingMusic) {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                isPlayingMusic = true;
+                btn.classList.remove('paused');
+                iconPlay.classList.add('hidden');
+                iconPause.classList.remove('hidden');
+                statusText.textContent = 'Sonando...';
+                subText.textContent = 'Toca para pausar';
+
+                const triggerStep = () => {
+                    const chordIndex = Math.floor(noteStep / 4) % romanticChords.length;
+                    const noteIndex = noteStep % 4;
+                    playGentleNote(romanticChords[chordIndex][noteIndex]);
+                    noteStep++;
+                };
+                triggerStep();
+                musicInterval = setInterval(triggerStep, 780);
+            } else {
+                isPlayingMusic = false;
+                clearInterval(musicInterval);
+                btn.classList.add('paused');
+                iconPlay.classList.remove('hidden');
+                iconPause.classList.add('hidden');
+                statusText.textContent = 'Melodía';
+                subText.textContent = 'Toca para activar';
+            }
+        }
+    </script>
+</body>
+</html>
